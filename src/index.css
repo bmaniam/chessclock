@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-chassis: #0B0E14;
+  --color-paddle-idle: #141923;
+  --color-paddle-hover: #181F2B;
+  --color-console: #1B2230;
+  --color-hairline: #283142;
+  --color-amber-active: #E5940A;
+  --color-amber-bright: #F5A623;
+  --color-obsidian: #0B0E14;
+  --color-crimson: #B91C1C;
+  --color-crimson-deep: #991B1B;
+  --color-ink-primary: #E2E8F0;
+  --color-ink-muted: #8E99AB;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-chassis);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+  }
+}
+
+.clock-numerals {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+.paddle-surface {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.matte-texture {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paddle-surface,
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ChronoGambit",
+  "description": "Precision matte tournament hardware chess clock with opposite-facing table layout, Fischer, Bronstein, and Simple delay modes, asymmetric handicaps, tactile audio, and move time history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
